@@ -1,0 +1,99 @@
+C:\Users\thous\OneDrive\Documents\library\IUI\Fall 2025\TRUSTWORTHY CAUSAL AI\Projects>python causal_analysis_2.py
+Downloading data...
+Preprocessing data...
+Final dataset: 1000 rows
+Sex distribution: {'male': 690, 'female': 310}
+Approval rate by sex:
+sex
+female    0.648387
+male      0.723188
+Name: credit_approved, dtype: float64
+Overall approval rate: 70.00%
+
+============================================================
+Table 1: Approval Rates by Gender
+============================================================
+ Gender Approval Rate  Count
+   Male        72.32%    690
+ Female        64.84%    310
+Overall        70.00%   1000
+============================================================
+
+[SUCCESS] Table 1 saved to 'table1_approval_rates.csv'
+
+Building causal graph...
+Causal graph has 10 nodes and 22 edges
+[SUCCESS] Causal graph saved to causal_graph.png
+
+======================================================================
+STEP 1: ESTIMATING TOTAL EFFECT (TE)
+======================================================================
+
+[1] Identifying causal estimand...
+
+[2] Estimating effect using Linear Regression...
+
+======================================================================
+TOTAL EFFECT RESULTS
+======================================================================
+Total Effect (TE): 0.0398
+  → Being male vs female changes approval probability by 3.98 percentage points
+  → p-value: 0.1976 [NOT SIGNIFICANT]
+
+[3] Running refutation tests...
+  [PASS] Random common cause test: 0.0398 (original: 0.0398)
+  [PASS] Placebo treatment test: 0.0027 (should be ~0)
+
+============================================================
+ESTIMATING NATURAL DIRECT & INDIRECT EFFECTS
+============================================================
+
+[1] Modeling mediators...
+  • credit_amount: coef(sex) = 597.3992
+  • duration: coef(sex) = 2.1615
+  • job_ord: coef(sex) = 0.0771
+  • housing_ord: coef(sex) = 0.0771
+
+[2] Modeling outcome...
+  • Outcome model coefficient for sex_binary: 0.2724
+
+[3] Computing counterfactual predictions...
+
+[4] Results:
+  • Natural Direct Effect (NDE):   0.0511 ± 0.0009
+  • Natural Indirect Effect (NIE): -0.0123 ± 0.0002
+  • Total Effect (TE = NDE + NIE): 0.0387
+  • Proportion mediated: -31.9%
+[SUCCESS] Decomposition chart saved to decomposition_chart.png
+
+============================================================
+INTERPRETATION & RECOMMENDATIONS
+============================================================
+
+Total Effect: 0.0387
+  → Being male vs female changes approval probability by 3.87 percentage points
+
+Direct Effect (NDE): 0.0511
+  [WARNING] DIRECT DISCRIMINATION DETECTED
+  → Sex directly affects approval decisions, even holding all mediators constant
+  → This suggests explicit bias in the lending process
+  → Recommendation: Immediate intervention needed - remove sex from decision process
+
+Indirect Effect (NIE): -0.0123
+  [OK] No significant indirect discrimination
+
+Proportion Mediated: -31.9%
+  → Most discrimination is DIRECT (explicit bias)
+
+============================================================
+
+======================================================================
+ANALYSIS COMPLETE
+======================================================================
+
+Generated files:
+  - causal_graph.png (causal structure visualization)
+  - decomposition_chart.png (NDE vs NIE bar chart)
+  - table1_approval_rates.csv (Table 1 data)
+
+======================================================================
